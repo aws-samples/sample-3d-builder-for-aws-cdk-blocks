@@ -128,6 +128,6 @@
   },
   "packages": {
     "aws-cdk-blocks": "1.0.1",
-    "aws-cdk-lib": "2.278.0"
+    "aws-cdk-lib": "2.279.0"
   }
 }
