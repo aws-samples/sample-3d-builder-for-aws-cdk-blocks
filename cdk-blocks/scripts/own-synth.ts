@@ -146,8 +146,9 @@ const literal = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
  * - the `Analytics` value of `AWS::CDK::Metadata`, which encodes the aws-cdk-lib version.
  *
  * The result sits under a `template` key next to a note, so that neither a deploy command nor a
- * scanner of CloudFormation templates takes the file for a template. The report on what the template
- * configures is `npm run nag`. `stackName` is the synthesized stack's name, `<stack id>-prod`.
+ * scanner of CloudFormation templates takes the file for a template. What such a scanner reports on
+ * the template is listed under "Known findings that stay" in docs/threat-model.tc.json, and
+ * `npm run nag` prints cdk-nag's report. `stackName` is the synthesized stack's name, `<stack id>-prod`.
  */
 export function normalizeTemplate(template: Template, stackName: string): { about: string; template: unknown } {
   const stackId = stackName.replace(/-prod$/, '');
