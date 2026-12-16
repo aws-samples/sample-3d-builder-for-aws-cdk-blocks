@@ -22,13 +22,14 @@ npm run build        # always `npm run build`, never a bare `vite build`
 npm run test:e2e     # API tests against the local dev server; starts one if none is running
 npm run test:caps    # the daily budgets; needs the dev server stopped and starts its own
 npm run test:contrast  # text contrast in a real browser, both looks, two sizes; starts a dev server if none is running
-npm run own-synth    # after a change under cdk-blocks/: rewrites cdk-blocks/own-synth.json
+npm run test:template  # synthesizes the stack and compares it with cdk-blocks/own-template.json; needs the dev server stopped
+npm run own-synth    # after a change under cdk-blocks/ or to a CDK package: rewrites cdk-blocks/own-synth.json and own-template.json
 npm run data:split   # after a change to src/data/custom.json or connections.json: rewrites src/data/page/
 npm run scan         # semgrep, betterleaks, osv-scanner, trivy, npm audit, the license allowlist and the notices file
 npm run nag          # cdk-nag over this app's own synth; a report, not a gate
 ```
 
-`npm run scan` needs four scanners on your PATH. Their versions are pinned in `mise.toml`, and `mise install` gets them. `.github/workflows/ci.yml` runs `check`, the build, the API tests, the capability tests, the contrast test and `scan`.
+`npm run scan` needs four scanners on your PATH. Their versions are pinned in `mise.toml`, and `mise install` gets them. `.github/workflows/ci.yml` runs `check`, the build, the template test, the API tests, the capability tests, the contrast test and `scan`.
 
 Rules that are off and findings that are accepted each carry a reason where they're set: `biome.jsonc`, `knip.jsonc`, `osv-scanner.toml`, `.trivyignore.yaml`. The last two hold no accepted advisory today. The license check leaves out `parse-cache-control`, which declares "BSD" with no variant; its license file is the 3-clause text. `lefthook.yml` holds optional git hooks; nothing installs them for you.
 

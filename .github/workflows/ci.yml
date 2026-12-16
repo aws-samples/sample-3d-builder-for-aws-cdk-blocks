@@ -32,6 +32,8 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build
+      # Synthesizes the stack and compares it with cdk-blocks/own-template.json, so a dependency update that changes a resource, a property or an IAM policy fails here. Synth needs no AWS credentials and deploys nothing.
+      - run: npm run test:template
       # The API tests start the local dev server themselves. Every Block runs its local implementation, so no AWS account is used.
       - run: npm run test:e2e
       # The capability tests prove the daily budgets. They need the dev server stopped, which the API tests leave it, and start their own.
@@ -57,6 +59,6 @@ jobs:
           node-version: 22
           cache: npm
       # Installs the scanners pinned in mise.toml.
-      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
       - run: npm ci
       - run: npm run scan

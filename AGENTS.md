@@ -15,6 +15,7 @@ The CDK Blocks packages are `aws-cdk-blocks`, which re-exports every Block, and 
 | `cdk-blocks/index.handler.ts`, `handler-guards.ts` | The deployed function's entry, and its three guards: a refused request logs at warn, a scheduled run waits quietly for the config, and a WebSocket message from a page that already left is a warning, not a fault |
 | `cdk-blocks/index.cdk.ts`, `deploy-options.ts` | The CDK app (tags, removal policy, API throttle, hosting, alarms, the invite secret's output) and the `BASEPLATE_*` variables it reads |
 | `cdk-blocks/own-synth.json` | This app's own Blocks and resource count, written by `npm run own-synth` |
+| `cdk-blocks/own-template.json` | This app's own synthesized template with the values that change from synth to synth replaced by placeholders, written by `npm run own-synth`. A record to compare with, not a template to deploy. `npm run test:template` fails when a new synth differs from it, and the threat model cites it |
 | `cdk-blocks/*.json` (the rest) | Byte copies of the synth data in `src/data/`, for the backend |
 | `cdk-blocks/scripts/` | Thin wrappers around the CDK Blocks scripts: dev server, sandbox, deploy, destroy |
 | `packages/bb-house-bucket/` | The custom Block, `HouseBucket`, a private workspace package named `@your-team/bb-house-bucket` |
@@ -42,7 +43,8 @@ npm run build        # the production page
 npm run test:e2e     # API tests; reuses a running dev server or starts one
 npm run test:caps    # the daily budgets; needs the dev server stopped
 npm run test:contrast  # text contrast in headless Chromium, both looks, two sizes; run `npx playwright install chromium` once
-npm run own-synth    # after any change under cdk-blocks/
+npm run test:template  # synthesizes the stack and compares it with cdk-blocks/own-template.json; needs the dev server stopped
+npm run own-synth    # after any change under cdk-blocks/ or to a CDK package; rewrites own-synth.json and own-template.json
 npm run data:split   # after a change to src/data/custom.json or src/data/connections.json
 npm run scan         # semgrep, betterleaks, osv-scanner, trivy, npm audit, the license allowlist and the notices file; versions in mise.toml
 npm run nag          # cdk-nag over the app's own synth; a report, not a gate
@@ -77,7 +79,7 @@ Four variables change a deploy. `cdk-blocks/deploy-options.ts` reads them and `t
 
 - The page talks to the backend through one generated client. `cdk-blocks/client.js` is written by `npm run build` (for AWS) and by the dev server (for local use), and it isn't in git.
 - Every API method is in the `ApiNamespace` at the bottom of `cdk-blocks/index.ts`. Reads are open. `saveBuild` and the agent methods call `requireInvite` first, then take a budget slot.
-- To use another Block in the backend, construct it at module scope in `cdk-blocks/index.ts` (`new KVStore(scope, 'my-store')`), use it inside an API method or the job handler, then run `npm run own-synth` and commit `cdk-blocks/own-synth.json`. A test compares that file with the source.
+- To use another Block in the backend, construct it at module scope in `cdk-blocks/index.ts` (`new KVStore(scope, 'my-store')`), use it inside an API method or the job handler, then run `npm run own-synth` and commit the two files it writes, `cdk-blocks/own-synth.json` and `cdk-blocks/own-template.json`. Tests compare the first with the source and both with a new synth.
 - The builder's seven bricks are data, not code. `PIECE_IDS` in `cdk-blocks/shared.ts` lists them, and `src/data/` holds a synthesized result for every arrangement of them. Adding a brick means synthesizing every arrangement that includes it and adding those results to the data files. The templates the data came from aren't in this repository, so you'd build that step yourself.
 - The custom Block is a normal workspace package. Its three entry points (`index.aws.ts`, `index.mock.ts`, `index.cdk.ts`) are the deployed, local and CDK sides of the same class. `npm run test:block` builds it and runs its tests.
 
@@ -94,7 +96,7 @@ Four variables change a deploy. `cdk-blocks/deploy-options.ts` reads them and `t
 ## Things that break quietly
 
 1. Build with `npm run build`, never a bare `npx vite build`. The `prebuild` step regenerates `cdk-blocks/client.js` for AWS; a bare Vite build after a dev run ships the local Realtime middleware.
-2. Don't run `npm run build` or `npm run own-synth` while the dev server is up. Both rewrite `client.js` under it.
+2. Don't run `npm run build`, `npm run own-synth` or `npm run test:template` while the dev server is up. Each rewrites `client.js` under it.
 3. After editing `src/three-compat.ts`, stop the dev server and delete `node_modules/.vite`.
 4. The `Agent` must stay declared before `new Realtime(...)` in `cdk-blocks/index.ts`. A test checks it.
 5. Every secret-bearing API argument is an object field named `code`. The local dev server logs arguments and redacts by field name.
