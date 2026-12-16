@@ -36,7 +36,7 @@ No test in this repository calls a model. One test opens a browser: `npm run tes
 
 ## What `npm ci` reports
 
-`npm ci` ends with an audit summary. On November 27, 2026 it read "found 0 vulnerabilities". The summary changes as advisories are published, so a later install can read differently.
+`npm ci` ends with an audit summary. On December 16, 2026 it read "found 0 vulnerabilities". The summary changes as advisories are published, so a later install can read differently.
 
 Don't run `npm audit fix --force`: it moves pinned packages to versions this app wasn't checked with. `npm run scan` is this repository's check, and it fails on an advisory rated high or worse. An advisory the app can't fix yet goes in `osv-scanner.toml` or `.trivyignore.yaml`, with the reason and a date to look again; neither file holds one today.
 

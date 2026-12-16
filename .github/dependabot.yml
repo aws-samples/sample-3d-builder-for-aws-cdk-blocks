@@ -19,6 +19,15 @@ updates:
       dev-tools:
         dependency-type: development
         update-types: [minor, patch]
+    ignore:
+      # TypeScript stays on 5.x. TypeScript 7 no longer exports the compiler API from the `typescript`
+      # package: `createProgram`, `readConfigFile` and `sys` are gone. @aws-cdk-blocks/core 1.0.1 calls
+      # them in dist/scripts/extract-ts-types.js, which `npm run spec` (blocks-generate-spec) runs. On
+      # TypeScript 7.0.2 that command prints "Could not read the TypeScript types" and writes a spec that
+      # describes every method as unknown. `npm ci` fails there too: the custom Block's `tsc --build`
+      # no longer finds the Node types. Remove this entry when CDK Blocks supports TypeScript 7.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
