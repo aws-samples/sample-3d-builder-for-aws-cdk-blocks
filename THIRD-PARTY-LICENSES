@@ -3874,8 +3874,8 @@ Apache License
 -----------
 The following npm packages may be included in this product:
 
- - playwright-core@1.65.2
- - playwright@1.65.2
+ - playwright-core@1.66.0
+ - playwright@1.66.0
 
 These packages each contain the following license:
 
@@ -4311,7 +4311,7 @@ The following npm packages may be included in this product:
  - @aws-sdk/client-dynamodb@3.1172.0
  - @aws-sdk/client-iam@3.1172.0
  - @aws-sdk/client-rds-data@3.1172.0
- - @aws-sdk/client-s3@3.1188.0
+ - @aws-sdk/client-s3@3.1189.0
  - @aws-sdk/client-secrets-manager@3.1172.0
  - @aws-sdk/client-sesv2@3.1172.0
  - @aws-sdk/client-sqs@3.1172.0
@@ -5374,7 +5374,7 @@ The following npm packages may be included in this product:
 
  - @aws-sdk/checksums@3.1002.9
  - @aws-sdk/eventstream-handler-node@3.972.42
- - @aws-sdk/middleware-sdk-s3@3.972.94
+ - @aws-sdk/middleware-sdk-s3@3.972.95
  - @aws-sdk/middleware-sdk-sqs@3.972.50
  - @aws-sdk/middleware-websocket@3.972.66
  - @aws-sdk/protocol-http@3.370.0
@@ -5597,7 +5597,7 @@ The following npm packages may be included in this product:
  - @types/cls-hooked@4.3.9
  - @types/draco3d@1.4.10
  - @types/json-schema@7.0.15
- - @types/node@26.6.11
+ - @types/node@26.6.12
  - @types/offscreencanvas@2019.7.3
  - @types/react-reconciler@0.28.9
  - @types/react@19.3.3
@@ -9903,7 +9903,7 @@ SOFTWARE.
 -----------
 The following npm package may be included in this product:
 
- - tsx@4.23.15
+ - tsx@4.23.16
 
 This package contains the following license:
 
