@@ -3874,8 +3874,8 @@ Apache License
 -----------
 The following npm packages may be included in this product:
 
- - playwright-core@1.66.0
- - playwright@1.66.0
+ - playwright-core@1.66.1
+ - playwright@1.66.1
 
 These packages each contain the following license:
 
@@ -4311,7 +4311,7 @@ The following npm packages may be included in this product:
  - @aws-sdk/client-dynamodb@3.1172.0
  - @aws-sdk/client-iam@3.1172.0
  - @aws-sdk/client-rds-data@3.1172.0
- - @aws-sdk/client-s3@3.1189.0
+ - @aws-sdk/client-s3@3.1194.0
  - @aws-sdk/client-secrets-manager@3.1172.0
  - @aws-sdk/client-sesv2@3.1172.0
  - @aws-sdk/client-sqs@3.1172.0
@@ -5372,16 +5372,16 @@ Apache License
 -----------
 The following npm packages may be included in this product:
 
- - @aws-sdk/checksums@3.1002.9
+ - @aws-sdk/checksums@3.1003.0
  - @aws-sdk/eventstream-handler-node@3.972.42
- - @aws-sdk/middleware-sdk-s3@3.972.95
+ - @aws-sdk/middleware-sdk-s3@3.972.98
  - @aws-sdk/middleware-sdk-sqs@3.972.50
  - @aws-sdk/middleware-websocket@3.972.66
  - @aws-sdk/protocol-http@3.370.0
  - @aws-sdk/s3-request-presigner@3.1172.0
  - @aws-sdk/signature-v4-multi-region@3.996.53
  - @aws-sdk/signature-v4a@3.1138.0
- - @smithy/core@3.42.0
+ - @smithy/core@3.43.3
  - @smithy/protocol-http@5.6.2
  - @smithy/types@1.2.0
  - @smithy/types@2.12.0
@@ -5600,7 +5600,7 @@ The following npm packages may be included in this product:
  - @types/node@26.6.12
  - @types/offscreencanvas@2019.7.3
  - @types/react-reconciler@0.28.9
- - @types/react@19.3.3
+ - @types/react@19.3.4
  - @types/stats.js@0.17.4
  - @types/three@0.187.0
  - @types/webxr@0.5.24
@@ -6005,7 +6005,7 @@ The above copyright notice and this permission notice shall be included in all c
 -----------
 The following npm package may be included in this product:
 
- - @aws-sdk/core@3.981.4
+ - @aws-sdk/core@3.982.2
 
 This package contains the following license:
 
@@ -6423,9 +6423,9 @@ Apache License
 -----------
 The following npm packages may be included in this product:
 
- - @aws-sdk/credential-provider-env@3.972.88
- - @aws-sdk/credential-provider-ini@3.973.35
- - @aws-sdk/credential-provider-node@3.972.102
+ - @aws-sdk/credential-provider-env@3.972.91
+ - @aws-sdk/credential-provider-ini@3.974.2
+ - @aws-sdk/credential-provider-node@3.973.2
  - @aws-sdk/credential-providers@3.1175.0
  - @aws-sdk/dsql-signer@3.1172.0
  - @aws-sdk/dynamodb-codec@3.973.58
@@ -6434,7 +6434,7 @@ The following npm packages may be included in this product:
  - @aws-sdk/rds-signer@3.1175.0
  - @aws-sdk/signature-v4@3.370.0
  - @aws-sdk/token-providers@3.1172.0
- - @aws-sdk/token-providers@3.1188.0
+ - @aws-sdk/token-providers@3.1194.0
  - @aws-sdk/types@3.370.0
  - @aws-sdk/types@3.975.2
  - @aws-sdk/util-buffer-from@3.310.0
@@ -6663,9 +6663,9 @@ Apache License
 -----------
 The following npm packages may be included in this product:
 
- - @aws-sdk/credential-provider-process@3.972.88
- - @aws-sdk/credential-provider-sso@3.973.32
- - @aws-sdk/credential-provider-web-identity@3.972.94
+ - @aws-sdk/credential-provider-process@3.972.91
+ - @aws-sdk/credential-provider-sso@3.974.2
+ - @aws-sdk/credential-provider-web-identity@3.973.2
 
 These packages each contain the following license:
 
@@ -7355,9 +7355,9 @@ END OF TERMS AND CONDITIONS
 -----------
 The following npm packages may be included in this product:
 
- - @aws-sdk/credential-provider-http@3.972.91
- - @aws-sdk/credential-provider-login@3.972.96
- - @aws-sdk/nested-clients@3.998.7
+ - @aws-sdk/credential-provider-http@3.973.2
+ - @aws-sdk/credential-provider-login@3.973.2
+ - @aws-sdk/nested-clients@3.998.10
  - @mediapipe/tasks-vision@0.10.17
  - draco3d@1.5.9
 
@@ -10688,7 +10688,7 @@ THE SOFTWARE.
 -----------
 The following npm package may be included in this product:
 
- - three@0.187.0
+ - three@0.188.0
 
 This package contains the following license:
 
